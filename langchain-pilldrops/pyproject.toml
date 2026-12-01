@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-pilldrops"
+version = "0.1.0"
+description = "PillDrops sandbox integration for Deep Agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<4.0"
+dependencies = ["deepagents>=0.7.0,<0.8.0", "pilldrops>=1.6.0"]
+
+[project.urls]
+Homepage = "https://pilldrops.com"
+Repository = "https://github.com/pilldrops-oss/pilldrops-integrations"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_pilldrops"]
