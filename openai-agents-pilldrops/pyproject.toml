@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openai-agents-pilldrops"
+version = "0.1.0"
+description = "PillDrops sandboxes for the OpenAI Agents SDK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["openai-agents>=0.26.0,<0.27.0", "pilldrops>=1.6.0"]
+
+[project.urls]
+Homepage = "https://pilldrops.com"
+Repository = "https://github.com/pilldrops-oss/pilldrops-integrations"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openai_agents_pilldrops"]
