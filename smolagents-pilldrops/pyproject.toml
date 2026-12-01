@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smolagents-pilldrops"
+version = "0.1.0"
+description = "PillDrops sandboxes for smolagents CodeAgent"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["smolagents>=1.26.0,<2.0.0", "pilldrops>=1.6.0"]
+
+[project.urls]
+Homepage = "https://pilldrops.com"
+Repository = "https://github.com/pilldrops-oss/pilldrops-integrations"
+
+[tool.hatch.build.targets.wheel]
+packages = ["smolagents_pilldrops"]
