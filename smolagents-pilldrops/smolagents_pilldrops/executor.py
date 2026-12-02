@@ -52,7 +52,7 @@ class PillDropsExecutor(RemotePythonExecutor):
 
     def _start_kernel(self) -> None:
         self.sandbox.files.write(_KERNEL, _KERNEL_SOURCE)
-        self.sandbox.run(f"nohup python3 {_KERNEL} serve > .pilldrops-kernel.log 2>&1 &")
+        self.sandbox.run(f"rm -f /tmp/pilldrops-kernel.sock; nohup python3 {_KERNEL} serve > .pilldrops-kernel.log 2>&1 &")
         for _ in range(50):
             if self.sandbox.run("test -S /tmp/pilldrops-kernel.sock").exit_code == 0:
                 return
