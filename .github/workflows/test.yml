@@ -1,0 +1,32 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [langchain-pilldrops, openai-agents-pilldrops, smolagents-pilldrops]
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    env:
+      PILLDROPS_API_KEY: ${{ secrets.PILLDROPS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # smolagents sends numpy-using helper code to the executor, which the tests run locally
+      - run: pip install -e . pytest numpy
+      - run: pip freeze | grep -iE '^(openai-agents|deepagents|smolagents|pilldrops)=='
+      - run: pytest tests
+      - name: Live check against a real sandbox
+        if: matrix.package == 'openai-agents-pilldrops' && env.PILLDROPS_API_KEY != ''
+        run: python tests/live_check.py
